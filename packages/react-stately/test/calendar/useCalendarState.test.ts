@@ -142,16 +142,21 @@ describe('useCalendarState', () => {
       expect(result.current.timeZone).toBe('America/New_York');
     });
 
-    it('prefers the time zone of a ZonedDateTime value over the timeZone prop', () => {
-      let {result} = renderHook(() =>
-        useCalendarState({
-          locale: 'en-US',
-          createCalendar,
-          value: parseZonedDateTime('2026-12-25T09:00[America/New_York]'),
-          timeZone: 'Europe/Berlin'
-        })
+    it('overrides the time zone of a ZonedDateTime value with the timeZone prop', () => {
+      let {result, rerender} = renderHook(
+        ({timeZone}: {timeZone?: string}) =>
+          useCalendarState({
+            locale: 'en-US',
+            createCalendar,
+            value: parseZonedDateTime('2026-12-25T09:00[America/New_York]'),
+            timeZone
+          }),
+        {initialProps: {}}
       );
       expect(result.current.timeZone).toBe('America/New_York');
+
+      rerender({timeZone: 'Europe/Berlin'});
+      expect(result.current.timeZone).toBe('Europe/Berlin');
     });
 
     it.each([

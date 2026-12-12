@@ -136,8 +136,12 @@ export function useCalendarState<
     }
   }, [value, calendar]);
   let timeZone = useMemo(() => {
+    if (props.timeZone) {
+      return props.timeZone;
+    }
+
     let val = Array.isArray(value) ? value[0] : value;
-    return val && 'timeZone' in val ? val.timeZone : (props.timeZone ?? resolvedOptions.timeZone);
+    return val && 'timeZone' in val ? val.timeZone : resolvedOptions.timeZone;
   }, [value, props.timeZone, resolvedOptions.timeZone]);
   let focusedCalendarDate = useMemo(
     () =>

@@ -87,8 +87,8 @@ export interface CalendarPropsBase {
   weeksInMonth?: number;
   /**
    * The time zone used to determine the current date, as an IANA identifier (e.g.
-   * "America/New_York"). If the calendar's value is a `ZonedDateTime`, the value's time zone takes
-   * precedence. Defaults to the user's local time zone.
+   * "America/New_York"). Overrides the time zone of a `ZonedDateTime` value. Defaults to the time
+   * zone of the value, if any, otherwise the user's local time zone.
    */
   timeZone?: string;
 }
